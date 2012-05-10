@@ -1,4 +1,3 @@
-
 # Java コーディング技法
 
 ## はじめに
@@ -14,7 +13,7 @@
 * プログラミングを始めたばかり。
 
 ## Javaのひな型
-``` java
+``` java:Sample.java
 public class Sample {
 	public static void main(String[] args) {
 		System.out.println("Hello World!");	
