@@ -13,7 +13,7 @@
 * プログラミングを始めたばかり。
 
 ## Javaのひな型
-``` java:Sample.java
+``` java
 public class Sample {
 	public static void main(String[] args) {
 		System.out.println("Hello World!");	
