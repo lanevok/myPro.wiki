@@ -5,11 +5,11 @@
 
 この記事を読むのに適している人
 * Javaの最低限なコーディング技法を学びたい。
-* 競技プログラミングにおけるコーディング技法を知りたい。
-* C言語習得でJavaに移行したい。
+* 競技プログラミングにおける基礎的なコーディング技法を知りたい。
+* C言語習得でJavaに移行してみたい。
 
 この記事を読むのに適していない人
-* Javaは得意と言える。
+* Javaまたプログラミングは得意と言える。
 * オブジェクト指向プログラミングを容易にできる。
 * プログラミングを始めたばかり。
 
@@ -21,3 +21,51 @@ public class Sample {
 	}
 }
 ```
+※ソースファイル名はSample.javaとした。大文字から始めるのが普通。  
+class名とファイル名を合わせないといけない。  
+コンパイルするとSample.classという実行ファイルが形成される。
+実行すると
+> Hello World!
+
+が出力される。(詳細は出力コラムで)
+
+## 型宣言
+``` java
+boolean flag;                         // boolean(ブーリアン)型(真=true,偽=false)
+int[] array1 = new int[10];           // array1という名前のint型配列(基本,一般)
+int[] array2;  array2 = new int[10];  // これもint型配列(分けたいとき)
+int array3[] = new int[10];           // これもint型配列(あまり書かない)
+int[][] matrix = new int[10][10];     // int型2次元配列(行列)
+final int N = 10;                     // 定数設定(初期化後変更不可,C言語のconstと同様)
+```
+  
+## 入力
+下準備は、次の通り。
+``` java
+import java.util.Scanner;       // C言語でいう #include<stdio.h>
+Scanner stdIn = new Scanner(System.in);
+```
+eclipse なら2行目を入力後フラグが立つので、インポートすればよい。
+実際に入力を受け取るには(C言語でいうscanf)
+``` java
+int n1 = stdIn.nextInt();   // int型の整数値を読込、int型の変数nに代入
+int n2 = Integer.parseInt(stdIn.next());  // これもint型整数の読込
+```
+上記は、
+> 48 293 2
+
+のようにスペース区切りで使用可能。(nextはスペース区切りまで見ると解釈)
+> 3,5
+
+のように,(カンマ)区切りの入力がしたい場合は、
+``` java
+Scanner stdIn1 = new Scanner(System.in);
+Scanner stdIn2 = new Scanner(stdIn1.next().replaceAll(","," "));
+System.out.println(stdIn2.nextInt()+" "+stdIn2.nextInt());
+```
+または
+``` java
+String[] s = stdIn.next().split(",");
+System.out.println(s[0]+" "+s[1]);
+```
+
