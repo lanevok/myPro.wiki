@@ -22,7 +22,7 @@ public class Sample {
 }
 ```
 ※ソースファイル名はSample.javaとした。大文字から始めるのが普通。  
-class名とファイル名を合わせないといけない。  
+`public class` の名前とファイル名を合わせないといけない。  
 コンパイルするとSample.classという実行ファイルが形成される。
 実行すると
 > Hello World!
@@ -68,7 +68,7 @@ System.out.println(stdIn2.nextInt()+" "+stdIn2.nextInt());
 String[] s = stdIn.next().split(",");
 System.out.println(s[0]+" "+s[1]);
 ```
-である。  
+である。ただこれはint型ではなく、String型を出力している。(詳細については型変換コラムで)  
 1行すべて文字列として読込したい場合は、
 ``` java
 String s = stdIn.nextLine();  // nextLineで改行文字まで読み込み
