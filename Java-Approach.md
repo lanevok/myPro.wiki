@@ -57,7 +57,7 @@ int n2 = Integer.parseInt(stdIn.next());  // これもint型整数の読込
 のようにスペース区切りで使用可能。(nextはスペース区切りまで見ると解釈)
 > 3,5
 
-のように,(カンマ)区切りの入力がしたい場合は、
+のように,(カンマ)区切りの読込がしたい場合は、
 ``` java
 Scanner stdIn1 = new Scanner(System.in);
 Scanner stdIn2 = new Scanner(stdIn1.next().replaceAll(","," "));
@@ -68,4 +68,41 @@ System.out.println(stdIn2.nextInt()+" "+stdIn2.nextInt());
 String[] s = stdIn.next().split(",");
 System.out.println(s[0]+" "+s[1]);
 ```
+である。  
+1行すべて文字列として読込したい場合は、
+``` java
+String s = stdIn.nextLine();  // nextLineで改行文字まで読み込み
+```
+文字列を1字ずつchar型配列に格納したい場合は、
+``` java
+char[] letter = stdIn.next().toCharArray();
+```
+となる。  
+また、文字1文字だけ入力して処理したい場合は、
+``` java
+int key = System.in.read();
+```
+が使える。  
+よくある問題として「入力の最後まで処理せよ」は、
+``` java
+while(stdIn.hasNext()){     // hasNextを使ってwhireループにする
+  System.out.println(stdIn.nextInt());
+}
+```
+である。  
+他、整数で int 型に収まらないのなら long 型を試すとよい。  
+> 入力について他にもこんな書き方があるので紹介。
+``` java
+InputStreamReader stdIn = new IntputStreamReader(System.in);
+```
+または
+``` java
+BufferedReader stdIn = new BufferdReader(new InputStreamReader(System.in));
+```
+と書き、
+``` java
+int key = stdIn.read();
+```
+とすると、1文字入力が出来たりする。  
 
+## 出力
