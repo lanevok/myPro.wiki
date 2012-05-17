@@ -22,7 +22,7 @@ public class Sample {
 }
 ```
 ※ソースファイル名はSample.javaとした。大文字から始めるのが普通。  
-`public class` の名前とファイル名を合わせないといけない。  
+`public class` 直後の名前とファイル名を合わせないといけない。  
 コンパイルするとSample.classという実行ファイルが形成される。
 実行すると
 > Hello World!
