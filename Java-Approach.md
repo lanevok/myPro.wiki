@@ -57,7 +57,7 @@ int n2 = Integer.parseInt(stdIn.next());  // これもint型整数の読込
 のようにスペース区切りで使用可能。(nextはスペース区切りまで見ると解釈)
 > 3,5
 
-のように,(カンマ)区切りの読込がしたい場合は、
+のように , (カンマ) 区切りの読込がしたい場合は、
 ``` java
 Scanner stdIn1 = new Scanner(System.in);
 Scanner stdIn2 = new Scanner(stdIn1.next().replaceAll(","," "));
@@ -73,16 +73,11 @@ System.out.println(s[0]+" "+s[1]);
 ``` java
 String s = stdIn.nextLine();  // nextLineで改行文字まで読み込み
 ```
-文字列を1字ずつchar型配列に格納したい場合は、
+文字処理に関してはコレらも使える。
 ``` java
-char[] letter = stdIn.next().toCharArray();
+char[] letter = stdIn.next().toCharArray();   // 文字列を1字ずつchar型配列に格納
+int key = System.in.read();                   // 文字1文字だけ入力して処理したい
 ```
-となる。  
-また、文字1文字だけ入力して処理したい場合は、
-``` java
-int key = System.in.read();
-```
-が使える。  
 よくある問題として「入力の最後まで処理せよ」は、
 ``` java
 while(stdIn.hasNext()){     // hasNextを使ってwhireループにする
@@ -106,3 +101,27 @@ int key = stdIn.read();
 とすると、1文字入力が出来たりする。  
 
 ## 出力
+``` java
+System.out.println("Hello World!");   // printlnのlnで改行
+System.out.print(a[i]);               // これだと、配列aのi番目を改行なしで出力
+System.out.println("("+x+","+y+")");  // "(" と x と "," と y と ")" を+で繋いで書く
+System.out.printf("%2d\n",num);       // 変数numを2桁で表示(C言語と同じ記法が出来る)
+```
+ちなみに上記の3行目の出力はこのようになる。
+> (12,3)
+
+他には
+``` java
+boolean f = true;
+System.out.println(f?"YES":"NO");   // boolean型fがtrueならYES出力,falseならNO出力
+```
+などや、コンソール出力でなくファイル出力したい場合は、
+``` java
+System.setOut(new PrintStream(new File("result.txt")));  // System.outの先を設定できる。
+```
+で出来る。そろそろ `System.out` と書くのが面倒なら、
+``` java
+import static java.lang.System.out;
+out.println("Hello World!");
+```
+っていうことも出来る。
