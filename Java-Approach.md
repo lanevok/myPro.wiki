@@ -13,7 +13,7 @@
 * オブジェクト指向プログラミングを容易にできる。
 * プログラミングを始めたばかり。
 
-## Javaのひな型
+## 雛形
 ``` java
 public class Sample {
 	public static void main(String[] args) {
