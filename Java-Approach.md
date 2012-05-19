@@ -132,7 +132,7 @@ out.println("Hello World!");
 java.lang.Mathクラスは結構使えるので紹介。
 ``` java
 int max = Math.max(a,b);      // 最大値 : aとbの最大値をmaxに代入
-max = Math.max(max,c);　　　   // 最大値を更新する記述方法
+max = Math.max(max,c);        // 最大値を更新する記述方法
 int min = Math.min(a,b);      // 最小値
 int ans1 = Math.abs(x);       // 絶対値 : xが負なら-1をかける
 double ans2 = Math.floor(x);  // 切り捨て
@@ -143,5 +143,8 @@ double ans5 = Math.sqrt(x);   // 平方根 : √x
 double ans6 = Math.sin(rad);  // 正弦 (余弦,正接もある) ちなみに、ラジアン表記
 double sin30 = Math.sin(30*(Math.PI/180));  // sin30°がコレで求まる (Math.PI=円周率)
 ```
-
-
+桁数判定を行いたいときは、
+``` java
+int digits1 = String.valueOf(x).length();  // int型xをString型にしその長さを測る
+int digits2 = (int) Math.log10(x)+1;       // Mathクラス使って自然対数のlog10に1足す
+```
