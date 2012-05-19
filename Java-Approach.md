@@ -75,11 +75,12 @@ System.out.println(s[0]+" "+s[1]);
 ``` java
 String s = stdIn.nextLine();  // nextLineで改行文字まで読み込み
 ```
-`next()` というのは空白までということ。文字処理に関してはコレらも使える。
+文字処理に関してはコレらも使える。
 ``` java
 char[] letter = stdIn.next().toCharArray();   // 文字列を1字ずつchar型配列に格納
 int key = System.in.read();                   // 文字1文字だけ入力して処理したい
 ```
+`next()` というのは空白区切りまでということ。  
 よくある問題として「入力の最後まで処理せよ」は、
 ``` java
 while(stdIn.hasNext()){     // hasNextを使ってwhireループにする
