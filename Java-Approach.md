@@ -120,9 +120,28 @@ System.out.println(f?"YES":"NO");   // boolean型fがtrueならYES出力,false�
 ``` java
 System.setOut(new PrintStream(new File("result.txt")));  // System.outの先を設定できる。
 ```
-で出来る。そろそろ `System.out` と書くのが面倒なら、
+で出来る。  
+`System.out` と書くのが面倒なら、
 ``` java
 import static java.lang.System.out;
 out.println("Hello World!");
 ```
 っていうことも出来る。
+
+## 演算
+java.lang.Mathクラスは結構使えるので紹介。
+``` java
+int max = Math.max(a,b);      // 最大値 : aとbの最大値をmaxに代入
+max = Math.max(max,c);　　　   // 最大値を更新する記述方法
+int min = Math.min(a,b);      // 最小値
+int ans1 = Math.abs(x);       // 絶対値 : xが負なら-1をかける
+double ans2 = Math.floor(x);  // 切り捨て
+double ans3 = Math.ceil(x);   // 切り上げ
+double ans4 = Math.round(x);  // 四捨五入
+double pow = Math.pow(a,b);   // 累乗 : aのb乗
+double ans5 = Math.sqrt(x);   // 平方根 : √x
+double ans6 = Math.sin(rad);  // 正弦 (余弦,正接もある) ちなみに、ラジアン表記
+double sin30 = Math.sin(30*(Math.PI/180));  // sin30°がコレで求まる (Math.PI=円周率)
+```
+
+
