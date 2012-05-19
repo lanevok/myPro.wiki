@@ -4,7 +4,7 @@
 ## はじめに
 
 この記事を読むのに適している人
-* Javaの最低限なコーディング技法を学びたい。
+* Javaでの導入部で最低限なコーディング技法を学びたい。
 * 競技プログラミングにおける基礎的なコーディング技法を知りたい。
 * C言語習得でJavaに移行してみたい。
 
@@ -32,7 +32,8 @@ public class Sample {
 ## 型宣言
 ``` java
 boolean flag;                         // boolean(ブーリアン)型(真=true,偽=false)
-String letter = "abcd";               // 文字列を扱うString型が存在する(charは文字型)
+String letter1 = "abcd";               // 文字列を扱うString型が存在する(charは文字型)
+char[] letter2 = {'a','b','c','d'};   // char型配列 文字を配列に代入するので文字列が表現できる
 int[] array1 = new int[10];           // array1という名前のint型配列(基本,一般)
 int[] array2;  array2 = new int[10];  // これもint型配列(分けたいとき)
 int array3[] = new int[10];           // これもint型配列(あまり書かない)
@@ -64,17 +65,17 @@ Scanner stdIn1 = new Scanner(System.in);
 Scanner stdIn2 = new Scanner(stdIn1.next().replaceAll(","," "));
 System.out.println(stdIn2.nextInt()+" "+stdIn2.nextInt());
 ```
-または
+である。または
 ``` java
 String[] s = stdIn.next().split(",");
 System.out.println(s[0]+" "+s[1]);
 ```
-である。ただこれはint型ではなく、String型を出力している。(詳細については型変換コラムで)  
+であるが、ただコレはint型ではなく、String型を出力している。(詳細については型変換コラムで)  
 1行すべて文字列として読込したい場合は、
 ``` java
 String s = stdIn.nextLine();  // nextLineで改行文字まで読み込み
 ```
-文字処理に関してはコレらも使える。
+`next()` というのは空白までということ。文字処理に関してはコレらも使える。
 ``` java
 char[] letter = stdIn.next().toCharArray();   // 文字列を1字ずつchar型配列に格納
 int key = System.in.read();                   // 文字1文字だけ入力して処理したい
@@ -146,5 +147,18 @@ double sin30 = Math.sin(30*(Math.PI/180));  // sin30°がコレで求まる (Mat
 桁数判定を行いたいときは、
 ``` java
 int digits1 = String.valueOf(x).length();  // int型xをString型にしその長さを測る
-int digits2 = (int) Math.log10(x)+1;       // Mathクラス使って自然対数のlog10に1足す
+int digits2 = (int) Math.log10(x)+1;       // Mathクラスにある自然対数log10に1足す(キャストは次に示す)
 ```
+
+## 変換
+* 型
+型変換(キャスト)の方法を示す。一般に int型 へ型変換したいのなら `(int)` 付加すれば良い。  
+ただ文字型と数値型などの型変換は、少し複雑であるので以下に示す。
+``` java
+double a;
+int b = (int) a;  // double --> int (小数点切り捨て)
+String letter1 = "123";
+int x = Integer.parseInt(letter);   // String --> int
+double y = Long.parseLong(letter);  // String --> long
+char[] letter2 = letter1.toCharArray(); // String --> char[]
+letter1 = String.valueOf(letter2);  // char[] --> String
