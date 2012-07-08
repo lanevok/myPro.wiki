@@ -32,7 +32,7 @@ public class Sample {
 ## 型宣言
 ``` java
 boolean flag;                         // boolean(ブーリアン)型(真=true,偽=false)
-String letter1 = "abcd";               // 文字列を扱うString型が存在する(charは文字型)
+String letter1 = "abcd";              // 文字列を扱うString型が存在する(charは文字型)
 char[] letter2 = {'a','b','c','d'};   // char型配列 文字を配列に代入するので文字列が表現できる
 int[] array1 = new int[10];           // array1という名前のint型配列(基本,一般)
 int[] array2;  array2 = new int[10];  // これもint型配列(分けたいとき)
