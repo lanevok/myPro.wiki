@@ -49,6 +49,13 @@ Scanner stdIn = new Scanner(System.in);
 ```
 eclipse なら2行目を入力後フラグが立つので、インポートすればよい。
 実際に入力を受け取るには(C言語でいうscanf)
+
+一行で入力を書きたい場合は次の通り。
+``` java
+java.util.Scanner stdIn = new java.util.Scanner(System.in);
+```
+
+　
 ``` java
 int n1 = stdIn.nextInt();   // int型の整数値を読込、int型の変数nに代入
 int n2 = Integer.parseInt(stdIn.next());  // これもint型整数の読込
@@ -101,7 +108,7 @@ BufferedReader stdIn = new BufferdReader(new InputStreamReader(System.in));
 ``` java
 int key = stdIn.read();
 ```
-とすると、1文字入力が出来たりする。  
+とすると、1文字入力が出来たりする。
 
 ## 出力
 ``` java
